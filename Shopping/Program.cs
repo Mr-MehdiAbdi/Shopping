@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-string cnnstr = builder.Configuration["ConnectionString"].ToString();
+string cnnstr = builder.Configuration["ConnectionStrings"] ?? throw new InvalidOperationException("ConnectionStrings is missing.");
 builder.Services.AddDbContext<ShoppingContext>(optionsAction =>
 { optionsAction.UseSqlServer(cnnstr); }, ServiceLifetime.Scoped);
 
